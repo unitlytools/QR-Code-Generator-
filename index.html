@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Free QR Code Generator with Logo — create custom QR codes with text, URL, size, color, upload logo, adjust size, and download as PNG or JPG." />
+  <title>QR Code Generator with Logo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="card">
+      <h1>QR Code Generator with Logo</h1>
+      <p class="lead">Enter text or URL, customize colors and size, upload logo, preview, and download.</p>
+
+      <div class="row">
+        <div class="opt">
+          <label>Enter Text / URL</label>
+          <input type="text" id="qrText" placeholder="https://example.com" />
+        </div>
+        <div class="opt">
+          <label>Size</label>
+          <select id="qrSize">
+            <option value="200">200 x 200</option>
+            <option value="300" selected>300 x 300</option>
+            <option value="400">400 x 400</option>
+            <option value="500">500 x 500</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label>Foreground Color</label>
+          <input type="color" id="fgColor" value="#000000" />
+        </div>
+        <div class="opt">
+          <label>Background Color</label>
+          <input type="color" id="bgColor" value="#ffffff" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="opt">
+          <label>Upload Logo</label>
+          <input type="file" id="logoInput" accept="image/*" />
+          <div class="drop-zone" id="dropZone">Drag & Drop Logo Here</div>
+        </div>
+        <div class="opt">
+          <label>Logo Size (<span id="logoSizeVal">20%</span>)</label>
+          <input type="range" id="logoSizeRange" class="range" min="10" max="40" step="1" value="20" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-generate" id="generateBtn">Generate</button>
+        <button class="btn btn-download" id="downloadPngBtn">Download PNG</button>
+        <button class="btn btn-download" id="downloadJpgBtn">Download JPG</button>
+        <button class="btn btn-copy" id="copyBtn">Copy Base64</button>
+        <button class="btn btn-clear" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="preview-wrap">
+        <canvas id="qrCanvas"></canvas>
+      </div>
+
+      <div class="muted tip">Tip: Use <span class="kbd">CTRL + V</span> to paste text quickly.</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
